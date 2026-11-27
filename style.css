@@ -1,3 +1,11 @@
+/* Selawik = varianta open-source a fontului Segoe UI din design (fonts/Selawik-LICENSE.txt) */
+@font-face {
+  font-family: "Selawik";
+  src: url("fonts/selawik.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -13,7 +21,7 @@
   --text-primary: #ffffff;
   --text-muted: #9aa0ab;
   --nav-bg: #1a1d25;
-  --red-dot: #ff1a1a;
+  --red-dot: #ff5a52;
 }
 
 html, body {
@@ -35,16 +43,17 @@ button { font-family: inherit; }
   padding-bottom: calc(90px + env(safe-area-inset-bottom));
 }
 
+.app,
+.bottom-nav {
+  font-family: "Segoe UI", "Selawik", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 /* ─── HEADER ─────────────────────────────────────── */
 .header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: calc(16px + env(safe-area-inset-top)) 16px 8px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg-main);
+  padding: calc(16px + env(safe-area-inset-top)) 15px 8px 20px;
 }
 
 .logo {
@@ -83,15 +92,15 @@ button { font-family: inherit; }
 
 .header-actions {
   display: flex;
-  gap: 6px;
+  gap: 10px;
 }
 
 .icon-btn {
-  width: 44px;
-  height: 44px;
-  background: var(--bg-card);
+  width: 48px;
+  height: 48px;
+  background: #3c434b;
   border-radius: 50%;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -104,10 +113,10 @@ button { font-family: inherit; }
 
 .notif-dot {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 11px;
-  height: 11px;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
   background: var(--red-dot);
   border-radius: 50%;
 }
@@ -126,18 +135,24 @@ button { font-family: inherit; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 18px 14px 25px;
+  padding: 26px 15px 18px;
 }
 
+.wallet .section-header { padding-top: 4px; }
+
 .section-title {
-  font-size: 21px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
 }
 
 .section-link {
-  font-size: 14px;
-  color: var(--accent);
-  background: none;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 16px;
+  font-size: 13px;
+  color: #efdf86;
+  background: #2c313f;
   border: none;
   cursor: pointer;
 }
@@ -152,14 +167,17 @@ button { font-family: inherit; }
 
 .service-card {
   aspect-ratio: 1 / 1.18;
-  background: var(--bg-card);
+  background: #343945;
   border-radius: 12px;
-  padding: 14px 11px 12px;
+  padding: 15px 10px 5px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
   border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   color: var(--text-primary);
   text-align: left;
   transition: transform 0.1s, filter 0.15s;
@@ -174,18 +192,20 @@ button { font-family: inherit; }
 
 .service-icon { width: 36px; height: 38px; }
 .service-icon svg { width: 100%; height: 100%; }
-.service-icon-img { width: 54px; height: 52px; margin: -7px 0 0 -6px; }
-.service-icon-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
+.service-icon-img { width: auto; height: 35px; }
+.service-icon-img img { height: 100%; width: auto; display: block; mix-blend-mode: lighten; }
+.service-icon-img:has(img[src$="esx.png"]) { width: 54px; height: 52px; margin: -7px 0 0 -6px; }
+.service-icon-img img[src$="esx.png"] { width: 100%; object-fit: contain; }
 
 .service-name {
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 24px;
 }
 
 /* ─── PORTOFEL / CAROUSEL ────────────────────────── */
 .carousel {
   display: flex;
-  gap: 15px;
+  gap: 30px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding: 4px 15px;
@@ -202,29 +222,30 @@ button { font-family: inherit; }
   flex: 0 0 100%;
   scroll-snap-align: center;
   display: flex;
-  height: 116px;
-  background: var(--bg-card);
-  border-radius: 16px;
+  height: 104px;
+  background: #343945;
+  border-radius: 10px;
   overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .ticket-logo {
-  flex: 0 0 88px;
+  flex: 0 0 94px;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.ticket-logo img { width: 100%; height: auto; display: block; }
+.ticket-logo img { width: 70%; height: auto; display: block; }
 
 .ticket-info {
   flex: 1;
   min-width: 0;
-  padding: 0 12px 0 10px;
+  padding: 19px 12px 0 15px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
 }
 
 .ticket-info p {
@@ -232,25 +253,73 @@ button { font-family: inherit; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ticket-operator { font-size: 12px; }
-.ticket-valid { font-size: 15.5px; }
-.ticket-type { font-size: 12px; color: var(--text-muted); }
+.ticket-operator { font-size: 15px; line-height: 20px; }
+.ticket-valid { font-size: 12px; line-height: 16px; margin-top: 11px; color: #e3e6ea; }
+.ticket-type { font-size: 11px; line-height: 15px; margin-top: 8px; color: #b8bcc2; }
 
 .carousel-dots {
   display: flex;
   justify-content: center;
-  gap: 9px;
-  padding: 16px 0 4px;
+  gap: 5px;
+  padding: 10px 0 0;
 }
 
 .dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #7a7d85;
+  background: #4e5663;
   transition: background 0.2s;
 }
-.dot.active { background: #fff; }
+.dot.active { background: var(--accent); }
+
+/* ─── FAVORITE ───────────────────────────────────── */
+.favorites { padding: 0 15px; }
+
+.fav-card {
+  width: 149px;
+  height: 129px;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eafabd;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.fav-top {
+  position: relative;
+  flex: 0 0 56px;
+  background: #fff;
+}
+
+.fav-logo {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  width: 40px;
+  transform: translateY(-50%);
+}
+
+.fav-heart {
+  position: absolute;
+  left: 120px;
+  top: 50%;
+  width: 20px;
+  height: 18px;
+  transform: translateY(-50%);
+  fill: var(--red-dot);
+}
+
+.fav-name {
+  padding: 11px 7px 0 7.5px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #000;
+}
 
 .ticket { cursor: pointer; }
 
@@ -463,55 +532,52 @@ button { font-family: inherit; }
 /* ─── BOTTOM NAV ─────────────────────────────────── */
 .bottom-nav {
   position: fixed;
-  bottom: 0;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
-  max-width: 480px;
-  background: var(--nav-bg);
-  border-top: 1px solid #2a2e38;
+  width: calc(100% - 39px);
+  max-width: 441px;
+  height: 59px;
+  border-radius: 30px;
+  background: rgba(112, 126, 134, 0.46);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  align-items: start;
-  padding: 10px 0 0;
+  padding: 4px 8px;
   z-index: 100;
 }
 
 .nav-item {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  padding-top: 7px;
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--text-muted);
-  font-size: 11px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
 }
 
-.nav-item svg { width: 22px; height: 22px; }
+.nav-item svg { width: 21px; height: 21px; }
 .nav-item.active { color: var(--accent); }
 
-.nav-scan {
-  justify-self: center;
-  width: 66px;
-  height: 66px;
-  margin-top: -8px;
-  border-radius: 50%;
-  border: none;
-  background: var(--accent);
-  color: #1a1d25;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px;
+  z-index: -1;
+  border-radius: 25px;
+  background: rgba(20, 30, 40, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.nav-scan svg { width: 20px; height: 20px; }
+.nav-scan svg { width: 26px; height: 26px; margin: -2.5px 0; }
 
 @media (max-width: 380px) {
   .services-grid { gap: 12px; }
