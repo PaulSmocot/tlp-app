@@ -238,7 +238,7 @@ button { font-family: inherit; }
   align-items: center;
   justify-content: center;
 }
-.ticket-logo img { width: 70%; height: auto; display: block; }
+.ticket-logo img { width: 84%; height: auto; display: block; }
 
 .ticket-info {
   flex: 1;
