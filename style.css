@@ -390,6 +390,7 @@ button { font-family: inherit; }
   font-size: 13px;
   margin: 18px 0 14px;
 }
+#ticketScreen .remaining { font-size: 16px; }
 
 .progress {
   height: 5px;
@@ -407,7 +408,7 @@ button { font-family: inherit; }
 .progress-dates {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 16px;
   margin-top: 12px;
 }
 
@@ -416,7 +417,7 @@ button { font-family: inherit; }
   justify-content: space-between;
   gap: 12px;
   padding: 7px 4px;
-  font-size: 13px;
+  font-size: 16px;
 }
 .detail-rows dt { color: var(--text-muted); }
 .detail-rows dd { text-align: right; }
